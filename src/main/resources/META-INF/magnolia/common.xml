@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE module SYSTEM "module.dtd" >
+<module>
+    <name>neoskop-commons</name>
+    <displayName>${project.name}</displayName>
+    <description>${project.description}</description>
+    <class>de.neoskop.magnolia.commons.NeoskopCommonsModule</class>
+    <versionHandler>de.neoskop.magnolia.commons.setup.NeoskopCommonsModuleVersionHandler</versionHandler>
+    <version>${project.version}</version>
+
+    <components>
+		<id>main</id>
+		<component>
+			<type>de.neoskop.magnolia.commons.services.UserService</type>
+		  	<implementation>de.neoskop.magnolia.commons.services.impl.UserServiceImpl</implementation>
+		  	<scope>singleton</scope>
+		  	<lazy>true</lazy>
+		</component>
+	</components>
+	
+    <dependencies>
+        <dependency>
+            <name>core</name>
+            <version>5.3.9/*</version>
+        </dependency>
+        <!-- Add other dependencies here, e.g the standard-templating-kit, or the multisite module with the enterprise edition. -->
+        <!--
+          <dependency>
+            <name>standard-templating-kit</name>
+            <version>2.7/*</version>
+          </dependency>
+          <dependency>
+            <name>multisite</name>
+            <version>1.0/*</version>
+          </dependency>
+        -->
+    </dependencies>
+</module>
