@@ -1,6 +1,6 @@
 # README #
 
-Allgemeine Beschreibung vom Modul **neoskop Common Module**.
+Allgemeine Beschreibung vom Modul **Neoskop Magnolia Commons Module**.
 
 # Abhängigkeiten
 
@@ -49,10 +49,8 @@ mvn release:perform
 
 Das Modul stellt eine Utility-Sammlung für das Magnolia-CMS bereit. Zur Zeit sind folgende Funktionen implementiert:
 
-- Setzen des Superuser-Passworts beim Starten des Magnolia-Systems: Das Magnolia mit dem System-Parameter neoskop.magnolia.superuser.password=meinPasswort starten 
-- Entsperren des Superuser-Accounts beim Starten des Magnolia-Systems: Das Magnolia mit dem System-Parameter neoskop.magnolia.superuser.unlock=true starten
-
-Weitere Funktionen folgen.
+- Setzen des Superuser-Passworts beim Starten des Magnolia-Systems: Das Magnolia mit dem System-Parameter **neoskop.magnolia.superuser.password=meinPasswort** starten 
+- Entsperren des Superuser-Accounts beim Starten des Magnolia-Systems: Das Magnolia mit dem System-Parameter **neoskop.magnolia.superuser.unlock=true** starten
 
 Mehr Informationen zur Benutzung
 
