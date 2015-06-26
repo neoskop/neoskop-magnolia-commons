@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>de.neoskop.magnolia</groupId>
     <artifactId>neoskop-magnolia-commons</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.0-SNAPSHOT</version>
     <packaging>jar</packaging>
     <name>Neoskop Magnolia Commons Module</name>
     <description />
@@ -22,9 +22,9 @@
     </distributionManagement>
 
     <scm>
-        <connection>scm:git:git@bitbucket.org:neoskop/de.neoskop.magnolia.git</connection>
-        <url>scm:git:git@bitbucket.org:neoskop/de.neoskop.magnolia.git</url>
-        <developerConnection>scm:git:git@bitbucket.org:neoskop/de.neoskop.magnolia.git</developerConnection>
+        <connection>scm:git:git@bitbucket.org:neoskop/neoskop-magnolia-commons.git</connection>
+        <url>scm:git:git@bitbucket.org:neoskop/neoskop-magnolia-commons.git</url>
+        <developerConnection>scm:git:git@bitbucket.org:neoskop/neoskop-magnolia-commons.git</developerConnection>
         <tag>v0.1.0</tag>
     </scm>
 
