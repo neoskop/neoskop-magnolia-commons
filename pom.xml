@@ -5,7 +5,7 @@
     <artifactId>neoskop-magnolia-commons</artifactId>
     <version>0.1.0</version>
     <packaging>jar</packaging>
-    <name>Neoskop Commons Magnolia Module</name>
+    <name>Neoskop Magnolia Commons Module</name>
     <description />
     
     <distributionManagement>
@@ -62,7 +62,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>2.3.2</version>
+                <version>3.3</version>
                 <configuration>
                     <source>${javaVersion}</source>
                     <target>${javaVersion}</target>
