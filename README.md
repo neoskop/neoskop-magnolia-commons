@@ -4,7 +4,7 @@ Allgemeine Beschreibung vom Modul **neoskop Common Module**.
 
 # Abhängigkeiten
 
-- [Magnolia CMS][1] >= 5.3.7
+- [Magnolia CMS][1] >= 5.3.9
 
 # Installation
 
@@ -14,7 +14,7 @@ Das Modul muss in der `pom.xml` des Magnolia-Projektes als Abhängigkeit hinzuge
 <dependency>
 	<groupId>de.neoskop.magnolia</groupId>
 	<artifactId>de.neoskop.magnolia</artifactId>
-	<version>1.0.0-SNAPSHOT</version>
+	<version>0.1.0</version>
 </dependency>
 ```
 
@@ -44,6 +44,15 @@ Eine Release-Version des Moduls kann mit dem [Maven Release Plug-In][3] auf dem 
 mvn release:prepare
 mvn release:perform
 ```
+
+# Verwendung des Moduls
+
+Das Modul stellt eine Utility-Sammlung für das Magnolia-CMS bereit. Zur Zeit sind folgende Funktionen implementiert:
+
+- Setzen des Superuser-Passworts beim Starten des Magnolia-Systems: Das Magnolia mit dem System-Parameter neoskop.magnolia.superuser.password=meinPasswort starten 
+- Entsperren des Superuser-Accounts beim Starten des Magnolia-Systems: Das Magnolia mit dem System-Parameter neoskop.magnolia.superuser.unlock=true starten
+
+Weitere Funktionen folgen.
 
 Mehr Informationen zur Benutzung
 
