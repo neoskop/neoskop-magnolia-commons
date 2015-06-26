@@ -16,6 +16,12 @@
 		  	<scope>singleton</scope>
 		  	<lazy>true</lazy>
 		</component>
+		<component>
+			<type>de.neoskop.magnolia.commons.services.HttpService</type>
+		  	<implementation>de.neoskop.magnolia.commons.services.impl.HttpServiceImpl</implementation>
+		  	<scope>singleton</scope>
+		  	<lazy>true</lazy>
+		</component>
 	</components>
 	
     <dependencies>
