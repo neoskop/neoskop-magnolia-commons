@@ -1,20 +1,24 @@
 package de.neoskop.magnolia.commons.setup;
 
-import info.magnolia.module.DefaultModuleVersionHandler;
-import info.magnolia.module.InstallContext;
-import info.magnolia.module.delta.*;
 import java.util.ArrayList;
 import java.util.List;
 
+import info.magnolia.module.DefaultModuleVersionHandler;
+import info.magnolia.module.InstallContext;
+import info.magnolia.module.delta.ModuleBootstrapTask;
+import info.magnolia.module.delta.Task;
+
 /**
- * This class is optional and lets you manager the versions of your module,
- * by registering "deltas" to maintain the module's configuration, or other type of content.
- * If you don't need this, simply remove the reference to this class in the module descriptor xml.
+ * This class is optional and lets you manager the versions of your module, by
+ * registering "deltas" to maintain the module's configuration, or other type of
+ * content. If you don't need this, simply remove the reference to this class in
+ * the module descriptor xml.
  */
 public class NeoskopCommonsModuleVersionHandler extends DefaultModuleVersionHandler {
-    protected List<Task> getStartupTasks(InstallContext installContext) {
-        List<Task> tasks = new ArrayList<Task>(super.getStartupTasks(installContext));
-        tasks.add(new ModuleBootstrapTask());
-        return tasks;
-    }
+	@Override
+	protected List<Task> getStartupTasks(InstallContext installContext) {
+		List<Task> tasks = new ArrayList<Task>(super.getStartupTasks(installContext));
+		tasks.add(new ModuleBootstrapTask());
+		return tasks;
+	}
 }

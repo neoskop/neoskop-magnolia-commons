@@ -10,7 +10,7 @@ public class HttpServiceImpl implements HttpService {
 	private static final String HTTP = "http://";
 	private static final String HTTPS = "https://";
 	private static final String X_FORWARDED_HOST = "X-Forwarded-Host";
-	
+
 	/**
 	 * Returns the name of the host serving the given request. If a
 	 * X-Forwarded-Host-Header is present (e.g. running behind proxy server), it
@@ -20,13 +20,12 @@ public class HttpServiceImpl implements HttpService {
 	@Override
 	public String getHost() {
 		HttpServletRequest request = MgnlContext.getWebContext().getRequest();
-		
+
 		if (request.getHeader(X_FORWARDED_HOST) != null) {
-			return request.getHeader(X_FORWARDED_HOST);			
+			return request.getHeader(X_FORWARDED_HOST);
 		} else {
-			return request.getServerName()
-					+ (request.getServerPort() != 80 && request.getServerPort() != 443 ? ":"
-							+ request.getServerPort() : "");
+			return request.getServerName() + (request.getServerPort() != 80 && request.getServerPort() != 443
+					? ":" + request.getServerPort() : "");
 		}
 	}
 
@@ -39,7 +38,7 @@ public class HttpServiceImpl implements HttpService {
 	@Override
 	public String getServerName() {
 		HttpServletRequest request = MgnlContext.getWebContext().getRequest();
-		
+
 		if (request.getHeader(X_FORWARDED_HOST) != null) {
 			return request.getHeader(X_FORWARDED_HOST);
 		} else {
@@ -63,8 +62,7 @@ public class HttpServiceImpl implements HttpService {
 	@Override
 	public String getContextURL() {
 		HttpServletRequest request = MgnlContext.getWebContext().getRequest();
-		return (request.isSecure() ? HTTPS : HTTP) + getHost()
-				+ request.getContextPath();
+		return (request.isSecure() ? HTTPS : HTTP) + getHost() + request.getContextPath();
 	}
 
 }
