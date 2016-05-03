@@ -1,12 +1,12 @@
 package de.neoskop.magnolia.commons.setup;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import info.magnolia.module.DefaultModuleVersionHandler;
 import info.magnolia.module.InstallContext;
 import info.magnolia.module.delta.ModuleBootstrapTask;
 import info.magnolia.module.delta.Task;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * This class is optional and lets you manager the versions of your module, by
@@ -15,10 +15,12 @@ import info.magnolia.module.delta.Task;
  * the module descriptor xml.
  */
 public class NeoskopCommonsModuleVersionHandler extends DefaultModuleVersionHandler {
+
 	@Override
 	protected List<Task> getStartupTasks(InstallContext installContext) {
-		List<Task> tasks = new ArrayList<Task>(super.getStartupTasks(installContext));
+		List<Task> tasks = new ArrayList<>(super.getStartupTasks(installContext));
 		tasks.add(new ModuleBootstrapTask());
 		return tasks;
 	}
+
 }

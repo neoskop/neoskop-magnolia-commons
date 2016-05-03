@@ -1,3 +1,4 @@
+/neoskop-magnolia-commons.iml
 *~
 .springBeans
 .classpath
@@ -15,3 +16,4 @@ magnolia-activation-keypair.properties
 /src/main/resources/rebel.xml
 frontend/bower_components
 frontend/node_modules
+/.idea
