@@ -14,7 +14,7 @@ Das Modul muss in der `pom.xml` des Magnolia-Projektes als Abhängigkeit hinzuge
 <dependency>
 	<groupId>de.neoskop.magnolia</groupId>
 	<artifactId>de.neoskop.magnolia</artifactId>
-	<version>0.1.0</version>
+	<version>1.0.3</version>
 </dependency>
 ```
 
@@ -51,6 +51,7 @@ Das Modul stellt eine Utility-Sammlung für das Magnolia-CMS bereit. Zur Zeit si
 
 - Setzen des Superuser-Passworts beim Starten des Magnolia-Systems: Das Magnolia mit dem System-Parameter **neoskop.magnolia.superuser.password=meinPasswort** starten 
 - Entsperren des Superuser-Accounts beim Starten des Magnolia-Systems: Das Magnolia mit dem System-Parameter **neoskop.magnolia.superuser.unlock=true** starten
+- Live-Vorschau-Action für die Pages-App
 
 Mehr Informationen zur Benutzung
 
