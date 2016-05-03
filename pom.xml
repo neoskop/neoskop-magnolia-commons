@@ -25,7 +25,7 @@
 		<connection>scm:git:git@bitbucket.org:neoskop/neoskop-magnolia-commons.git</connection>
 		<url>scm:git:git@bitbucket.org:neoskop/neoskop-magnolia-commons.git</url>
 		<developerConnection>scm:git:git@bitbucket.org:neoskop/neoskop-magnolia-commons.git</developerConnection>
-		<tag>v0.1.0</tag>
+		<tag>HEAD</tag>
 	</scm>
 
 	<properties>
