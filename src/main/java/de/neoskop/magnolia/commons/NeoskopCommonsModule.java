@@ -2,6 +2,9 @@ package de.neoskop.magnolia.commons;
 
 import javax.inject.Inject;
 
+import info.magnolia.init.MagnoliaConfigurationProperties;
+import info.magnolia.objectfactory.Components;
+import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -17,20 +20,25 @@ import info.magnolia.module.ModuleLifecycleContext;
  * remove the reference to this class in the module descriptor xml.
  */
 public class NeoskopCommonsModule implements ModuleLifecycle {
-
-	private static final Logger logger = LoggerFactory.getLogger(NeoskopCommonsModule.class);
+	private static final Logger LOG = LoggerFactory.getLogger(NeoskopCommonsModule.class);
+	private static final String SUPERUSER_PASSWORD_PROP = "neoskop.magnolia.superuser.password";
 
 	@Inject
 	private UserService userService;
 
 	@Override
 	public void start(ModuleLifecycleContext moduleLifecycleContext) {
-		logger.info("Starting module neoskop-commons");
+		LOG.info("Starting module neoskop-commons");
+		String newSuperuserPassword = System.getProperty(SUPERUSER_PASSWORD_PROP);
 
-		String newSuperuserPassword = System.getProperty("neoskop.magnolia.superuser.password");
+		if (StringUtils.isBlank(newSuperuserPassword)) {
+			newSuperuserPassword = Components.getComponent(MagnoliaConfigurationProperties.class).getProperty(SUPERUSER_PASSWORD_PROP);
+		}
+
 		userService.changeSuperuserPassword(newSuperuserPassword);
 
 		boolean unlockSuperuserAccount = Boolean.valueOf(System.getProperty("neoskop.magnolia.superuser.unlock"));
+
 		if (unlockSuperuserAccount) {
 			userService.unlockSuperuserAccount();
 		}
