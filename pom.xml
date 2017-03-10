@@ -12,12 +12,12 @@
 		<snapshotRepository>
 			<id>neoskop.nexus.deployment</id>
 			<name>Internal Snapshots</name>
-			<url>http://maven.neoskop.io/content/repositories/snapshots/</url>
+			<url>https://nexus.neoskop.cloud/repository/snapshots/</url>
 		</snapshotRepository>
 		<repository>
 			<id>neoskop.nexus.deployment</id>
 			<name>Internal Releases</name>
-			<url>http://maven.neoskop.io/content/repositories/releases/</url>
+			<url>https://nexus.neoskop.cloud/repository/releases/</url>
 		</repository>
 	</distributionManagement>
 
@@ -50,6 +50,11 @@
 		<dependency>
 			<groupId>info.magnolia.ui</groupId>
 			<artifactId>magnolia-ui-api</artifactId>
+			<version>${magnoliaVersion}</version>
+		</dependency>
+		<dependency>
+			<groupId>info.magnolia.ui</groupId>
+			<artifactId>magnolia-ui-framework</artifactId>
 			<version>${magnoliaVersion}</version>
 		</dependency>
 		<dependency>
@@ -109,16 +114,16 @@
 
 	<repositories>
 		<repository>
-			<id>magnolia.public</id>
-			<url>https://nexus.magnolia-cms.com/content/groups/public</url>
-			<snapshots>
-				<enabled>true</enabled>
-			</snapshots>
-		</repository>
-		<repository>
-			<id>vaadin-addons</id>
-			<url>https://maven.vaadin.com/vaadin-addons</url>
+			<id>neocentral</id>
+			<url>https://nexus.neoskop.cloud/repository/neocentral/</url>
 		</repository>
 	</repositories>
+
+	<pluginRepositories>
+		<pluginRepository>
+			<id>neocentral</id>
+			<url>https://nexus.neoskop.cloud/repository/neocentral/</url>
+		</pluginRepository>
+	</pluginRepositories>
 
 </project>
