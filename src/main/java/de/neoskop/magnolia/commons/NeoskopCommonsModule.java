@@ -1,52 +1,48 @@
 package de.neoskop.magnolia.commons;
 
-import javax.inject.Inject;
-
+import de.neoskop.magnolia.commons.services.UserService;
 import info.magnolia.init.MagnoliaConfigurationProperties;
+import info.magnolia.module.ModuleLifecycle;
+import info.magnolia.module.ModuleLifecycleContext;
 import info.magnolia.objectfactory.Components;
+import javax.inject.Inject;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import de.neoskop.magnolia.commons.services.UserService;
-import info.magnolia.module.ModuleLifecycle;
-import info.magnolia.module.ModuleLifecycleContext;
-
 /**
- * This class is optional and represents the configuration for the
- * ${module-name} module. By exposing simple getter/setter/adder methods, this
- * bean can be configured via content2bean using the properties and node from
- * <tt>config:/modules/${module-name}</tt>. If you don't need this, simply
- * remove the reference to this class in the module descriptor xml.
+ * This class is optional and represents the configuration for the ${module-name} module. By
+ * exposing simple getter/setter/adder methods, this bean can be configured via content2bean using
+ * the properties and node from <tt>config:/modules/${module-name}</tt>. If you don't need this,
+ * simply remove the reference to this class in the module descriptor xml.
  */
 public class NeoskopCommonsModule implements ModuleLifecycle {
-	private static final Logger LOG = LoggerFactory.getLogger(NeoskopCommonsModule.class);
-	private static final String SUPERUSER_PASSWORD_PROP = "neoskop.magnolia.superuser.password";
+  private static final Logger LOG = LoggerFactory.getLogger(NeoskopCommonsModule.class);
+  private static final String SUPERUSER_PASSWORD_PROP = "neoskop.magnolia.superuser.password";
 
-	@Inject
-	private UserService userService;
+  @Inject private UserService userService;
 
-	@Override
-	public void start(ModuleLifecycleContext moduleLifecycleContext) {
-		LOG.info("Starting module neoskop-commons");
-		String newSuperuserPassword = System.getProperty(SUPERUSER_PASSWORD_PROP);
+  @Override
+  public void start(ModuleLifecycleContext moduleLifecycleContext) {
+    LOG.info("Starting module neoskop-commons");
+    String newSuperuserPassword = System.getProperty(SUPERUSER_PASSWORD_PROP);
 
-		if (StringUtils.isBlank(newSuperuserPassword)) {
-			newSuperuserPassword = Components.getComponent(MagnoliaConfigurationProperties.class).getProperty(SUPERUSER_PASSWORD_PROP);
-		}
+    if (StringUtils.isBlank(newSuperuserPassword)) {
+      newSuperuserPassword =
+          Components.getComponent(MagnoliaConfigurationProperties.class)
+              .getProperty(SUPERUSER_PASSWORD_PROP);
+    }
 
-		userService.changeSuperuserPassword(newSuperuserPassword);
+    userService.changeSuperuserPassword(newSuperuserPassword);
 
-		boolean unlockSuperuserAccount = Boolean.valueOf(System.getProperty("neoskop.magnolia.superuser.unlock"));
+    boolean unlockSuperuserAccount =
+        Boolean.valueOf(System.getProperty("neoskop.magnolia.superuser.unlock"));
 
-		if (unlockSuperuserAccount) {
-			userService.unlockSuperuserAccount();
-		}
-	}
+    if (unlockSuperuserAccount) {
+      userService.unlockSuperuserAccount();
+    }
+  }
 
-	@Override
-	public void stop(ModuleLifecycleContext moduleLifecycleContext) {
-
-	}
-
+  @Override
+  public void stop(ModuleLifecycleContext moduleLifecycleContext) {}
 }

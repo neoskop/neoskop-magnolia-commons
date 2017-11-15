@@ -2,12 +2,11 @@ package de.neoskop.magnolia.commons.services;
 
 public interface HttpService {
 
-	public String getHost();
+  String getHost();
 
-	public String getServerName();
+  String getServerName();
 
-	public String getServerURL();
+  String getServerURL();
 
-	public String getContextURL();
-
+  String getContextURL();
 }

@@ -3,7 +3,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>de.neoskop.magnolia</groupId>
 	<artifactId>neoskop-magnolia-commons</artifactId>
-	<version>1.1.2-SNAPSHOT</version>
+	<version>1.2.0-SNAPSHOT</version>
 	<packaging>jar</packaging>
 	<name>Neoskop Magnolia Commons Module</name>
 	<description />
@@ -29,8 +29,13 @@
 	</scm>
 
 	<properties>
-		<magnoliaVersion>5.3.9</magnoliaVersion>
-		<javaVersion>1.8</javaVersion>
+		<magnolia.version>5.5.7</magnolia.version>
+		<java.version>1.8</java.version>
+		<junit.version>4.11</junit.version>
+		<maven-release-plugin.version>2.5.1</maven-release-plugin.version>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+		<fmt-maven-plugin.version>2.1.0</fmt-maven-plugin.version>
 	</properties>
 
 	<dependencies>
@@ -45,29 +50,29 @@
 		<dependency>
 			<groupId>info.magnolia</groupId>
 			<artifactId>magnolia-core</artifactId>
-			<version>${magnoliaVersion}</version>
+			<version>${magnolia.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>info.magnolia.ui</groupId>
 			<artifactId>magnolia-ui-api</artifactId>
-			<version>${magnoliaVersion}</version>
+			<version>${magnolia.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>info.magnolia.ui</groupId>
 			<artifactId>magnolia-ui-framework</artifactId>
-			<version>${magnoliaVersion}</version>
+			<version>${magnolia.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>info.magnolia.ui</groupId>
 			<artifactId>magnolia-ui-vaadin-integration</artifactId>
-			<version>${magnoliaVersion}</version>
+			<version>${magnolia.version}</version>
 		</dependency>
 
 		<!-- TEST -->
 		<dependency>
 			<groupId>junit</groupId>
 			<artifactId>junit</artifactId>
-			<version>4.11</version>
+			<version>${junit.version}</version>
 			<scope>test</scope>
 		</dependency>
 	</dependencies>
@@ -79,15 +84,28 @@
 				<artifactId>maven-compiler-plugin</artifactId>
 				<version>3.3</version>
 				<configuration>
-					<source>${javaVersion}</source>
-					<target>${javaVersion}</target>
+					<source>${java.version}</source>
+					<target>${java.version}</target>
 				</configuration>
+			</plugin>
+
+			<plugin>
+				<groupId>com.coveo</groupId>
+				<artifactId>fmt-maven-plugin</artifactId>
+				<version>${fmt-maven-plugin.version}</version>
+				<executions>
+					<execution>
+						<goals>
+							<goal>format</goal>
+						</goals>
+					</execution>
+				</executions>
 			</plugin>
 
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-release-plugin</artifactId>
-				<version>2.5.1</version>
+				<version>${maven-release-plugin.version}</version>
 				<configuration>
 					<tagNameFormat>v@{project.version}</tagNameFormat>
 					<autoVersionSubmodules>true</autoVersionSubmodules>

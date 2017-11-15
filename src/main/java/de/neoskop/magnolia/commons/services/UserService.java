@@ -2,8 +2,7 @@ package de.neoskop.magnolia.commons.services;
 
 public interface UserService {
 
-	public void changeSuperuserPassword(String newPassword);
+  void changeSuperuserPassword(String newPassword);
 
-	public void unlockSuperuserAccount();
-
+  void unlockSuperuserAccount();
 }
