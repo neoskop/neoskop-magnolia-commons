@@ -1,23 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" 
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <groupId>de.neoskop.magnolia</groupId>
-  <artifactId>neoskop-magnolia-commons</artifactId>
-  <version>1.3.2-SNAPSHOT</version>
+  <artifactId>commons</artifactId>
+  <version>1.3.1</version>
   <packaging>jar</packaging>
   <name>Neoskop Magnolia Commons Module</name>
   <description />
 
   <distributionManagement>
-    <snapshotRepository>
-      <id>neocentral</id>
-      <name>Internal Snapshots</name>
-      <url>https://nexus.neoskop.cloud/repository/snapshots/</url>
-    </snapshotRepository>
     <repository>
-      <id>neocentral</id>
-      <name>Internal Releases</name>
-      <url>https://nexus.neoskop.cloud/repository/releases/</url>
+      <id>bintray-neoskop-magnolia-modules</id>
+      <name>neoskop-magnolia-modules</name>
+      <url>https://api.bintray.com/maven/neoskop/magnolia-modules/commons/;publish=1</url>
     </repository>
   </distributionManagement>
 
@@ -134,16 +130,20 @@
 
   <repositories>
     <repository>
-      <id>neocentral</id>
-      <url>https://nexus.neoskop.cloud/repository/neocentral/</url>
+      <id>magnolia.public.releases</id>
+      <url>https://nexus.magnolia-cms.com/content/repositories/magnolia.public.releases/</url>
+    </repository>
+
+    <repository>
+      <id>thirdparty.customized</id>
+      <url>https://nexus.magnolia-cms.com/content/repositories/thirdparty.customized/</url>
     </repository>
   </repositories>
 
   <pluginRepositories>
     <pluginRepository>
-      <id>neocentral</id>
-      <url>https://nexus.neoskop.cloud/repository/neocentral/</url>
+      <id>magnolia.public.releases</id>
+      <url>https://nexus.magnolia-cms.com/content/repositories/magnolia.public.releases/</url>
     </pluginRepository>
   </pluginRepositories>
-
 </project>
