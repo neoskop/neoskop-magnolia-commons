@@ -9,14 +9,6 @@
   <name>Neoskop Magnolia Commons Module</name>
   <description />
 
-  <distributionManagement>
-    <repository>
-      <id>bintray-neoskop-magnolia-modules</id>
-      <name>neoskop-magnolia-modules</name>
-      <url>https://api.bintray.com/maven/neoskop/magnolia-modules/commons/;publish=1</url>
-    </repository>
-  </distributionManagement>
-
   <scm>
     <connection>scm:git:git@bitbucket.org:neoskop/neoskop-magnolia-commons.git</connection>
     <url>scm:git:git@bitbucket.org:neoskop/neoskop-magnolia-commons.git</url>
