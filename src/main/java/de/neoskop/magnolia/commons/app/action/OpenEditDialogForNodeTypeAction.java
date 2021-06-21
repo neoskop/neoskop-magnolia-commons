@@ -1,6 +1,6 @@
 package de.neoskop.magnolia.commons.app.action;
 
-import com.vaadin.data.Item;
+import com.vaadin.v7.data.Item;
 import de.neoskop.magnolia.commons.app.action.definition.DialogForNodeTypeDefinition;
 import de.neoskop.magnolia.commons.app.action.definition.OpenEditDialogForNodeTypesActionDefinition;
 import info.magnolia.event.EventBus;

@@ -4,7 +4,13 @@ Allgemeine Beschreibung vom Modul **Neoskop Magnolia Commons Module**.
 
 # Abhängigkeiten
 
+Bis Version 1.3.1:
+
 - [Magnolia CMS][1] >= 5.3.9
+
+Ab Version 1.4.0:
+
+- [Magnolia CMS][1] >= 5.6.7
 
 # Installation
 
