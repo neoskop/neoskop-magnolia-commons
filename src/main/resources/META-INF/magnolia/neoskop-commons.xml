@@ -29,9 +29,5 @@
 			<name>core</name>
 			<version>5.3.9/*</version>
 		</dependency>
-		<dependency>
-			<name>pages</name>
-			<version>5.3.9/*</version>
-		</dependency>
 	</dependencies>
 </module>
