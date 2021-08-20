@@ -12,6 +12,10 @@ Ab Version 1.4.0:
 
 - [Magnolia CMS][1] >= 5.6.7
 
+Ab Version 2.0.0:
+
+- [Magnolia CMS][1] >= 5.6.11
+
 # Installation
 
 Das Modul muss in der `pom.xml` des Magnolia-Projektes als Abhängigkeit hinzugefügt werden:
